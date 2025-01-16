@@ -483,7 +483,7 @@ impl PrivateKey {
         };
 
         let network = match data[0] {
-            128 => NetworkKind::Main,
+            0xB0 => NetworkKind::Main,
             239 => NetworkKind::Test,
             invalid => {
                 return Err(InvalidAddressVersionError { invalid }.into());
