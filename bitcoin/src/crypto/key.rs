@@ -16,9 +16,7 @@ use internals::write_err;
 use io::{Read, Write};
 
 use crate::blockdata::script::ScriptBuf;
-use crate::chain_type_compat::{
-    ChainType, WIF_BTC_TESTNET, WIF_LTC_MAINNET, WIF_LTC_TESTNET,
-};
+use crate::chain_type_compat::{WIF_LTC_MAINNET, WIF_LTC_TESTNET};
 use crate::crypto::ecdsa;
 use crate::internal_macros::impl_asref_push_bytes;
 use crate::network::NetworkKind;
@@ -404,8 +402,7 @@ pub struct PrivateKey {
     /// The network kind on which this key should be used
     pub network: NetworkKind,
     /// The actual ECDSA key
-    pub inner: secp256k1::SecretKey,
-    pub chain_type: ChainType,
+    pub inner: secp256k1::SecretKey
 }
 
 impl PrivateKey {
@@ -422,8 +419,7 @@ impl PrivateKey {
         PrivateKey {
             compressed: true,
             network: network.into(),
-            inner: key,
-            chain_type: ChainType::BTC,
+            inner: key
         }
     }
 
@@ -432,16 +428,8 @@ impl PrivateKey {
     pub fn new_uncompressed(
         key: secp256k1::SecretKey,
         network: impl Into<NetworkKind>,
-        chain_type: ChainType,
     ) -> PrivateKey {
-        PrivateKey { compressed: false, network: network.into(), inner: key, chain_type }
-    }
-
-    pub fn set_chain_type(&mut self, chain_type: ChainType) { self.chain_type = chain_type; }
-
-    pub fn with_chain_type(&mut self, chain_type: ChainType) -> Self {
-        self.chain_type = chain_type;
-        *self
+        PrivateKey { compressed: false, network: network.into(), inner: key}
     }
 
     /// Creates a public key from this private key
@@ -514,8 +502,7 @@ impl PrivateKey {
         Ok(PrivateKey {
             compressed,
             network,
-            inner: secp256k1::SecretKey::from_slice(&data[1..33])?,
-            chain_type: ChainType::BTC,
+            inner: secp256k1::SecretKey::from_slice(&data[1..33])?
         })
     }
 }

@@ -43,7 +43,7 @@ use crate::blockdata::constants::{
 use crate::blockdata::script::witness_program::WitnessProgram;
 use crate::blockdata::script::witness_version::WitnessVersion;
 use crate::blockdata::script::{self, Script, ScriptBuf, ScriptHash};
-use crate::chain_type_compat::{HRP_DOG_TESTNET, HRP_LTC_MAINNET, HRP_LTC_REGNET, HRP_LTC_TESTNET};
+use crate::chain_type_compat::{HRP_LTC_MAINNET, HRP_LTC_REGNET, HRP_LTC_TESTNET};
 use crate::consensus::Params;
 use crate::crypto::key::{
     CompressedPublicKey, PubkeyHash, PublicKey, TweakedPublicKey, UntweakedPublicKey,

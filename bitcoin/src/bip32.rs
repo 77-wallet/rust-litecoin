@@ -15,7 +15,6 @@ use internals::{impl_array_newtype, write_err};
 use io::Write;
 use secp256k1::{Secp256k1, XOnlyPublicKey};
 
-use crate::chain_type_compat::ChainType;
 use crate::crypto::key::{CompressedPublicKey, Keypair, PrivateKey};
 use crate::internal_macros::impl_bytes_newtype;
 use crate::network::NetworkKind;
@@ -585,8 +584,7 @@ impl Xpriv {
         PrivateKey {
             compressed: true,
             network: self.network,
-            inner: self.private_key,
-            chain_type: ChainType::BTC,
+            inner: self.private_key
         }
     }
 
