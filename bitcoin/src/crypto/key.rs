@@ -16,6 +16,9 @@ use internals::write_err;
 use io::{Read, Write};
 
 use crate::blockdata::script::ScriptBuf;
+use crate::chain_type_compat::{
+    ChainType, WIF_BTC_TESTNET, WIF_LTC_MAINNET, WIF_LTC_TESTNET,
+};
 use crate::crypto::ecdsa;
 use crate::internal_macros::impl_asref_push_bytes;
 use crate::network::NetworkKind;
@@ -402,6 +405,7 @@ pub struct PrivateKey {
     pub network: NetworkKind,
     /// The actual ECDSA key
     pub inner: secp256k1::SecretKey,
+    pub chain_type: ChainType,
 }
 
 impl PrivateKey {
@@ -415,7 +419,12 @@ impl PrivateKey {
     /// Constructs compressed ECDSA private key from the provided generic Secp256k1 private key
     /// and the specified network
     pub fn new(key: secp256k1::SecretKey, network: impl Into<NetworkKind>) -> PrivateKey {
-        PrivateKey { compressed: true, network: network.into(), inner: key }
+        PrivateKey {
+            compressed: true,
+            network: network.into(),
+            inner: key,
+            chain_type: ChainType::BTC,
+        }
     }
 
     /// Constructs uncompressed (legacy) ECDSA private key from the provided generic Secp256k1
@@ -423,8 +432,16 @@ impl PrivateKey {
     pub fn new_uncompressed(
         key: secp256k1::SecretKey,
         network: impl Into<NetworkKind>,
+        chain_type: ChainType,
     ) -> PrivateKey {
-        PrivateKey { compressed: false, network: network.into(), inner: key }
+        PrivateKey { compressed: false, network: network.into(), inner: key, chain_type }
+    }
+
+    pub fn set_chain_type(&mut self, chain_type: ChainType) { self.chain_type = chain_type; }
+
+    pub fn with_chain_type(&mut self, chain_type: ChainType) -> Self {
+        self.chain_type = chain_type;
+        *self
     }
 
     /// Creates a public key from this private key
@@ -450,7 +467,11 @@ impl PrivateKey {
     #[rustfmt::skip]
     pub fn fmt_wif(&self, fmt: &mut dyn fmt::Write) -> fmt::Result {
         let mut ret = [0; 34];
-        ret[0] = if self.network.is_mainnet() { 0xB0 } else { 239 };
+        ret[0] = if self.network.is_mainnet() {
+                        WIF_LTC_MAINNET  
+                    } else {      
+                        WIF_LTC_TESTNET
+                    };
 
         ret[1..33].copy_from_slice(&self.inner[..]);
         let privkey = if self.compressed {
@@ -483,8 +504,8 @@ impl PrivateKey {
         };
 
         let network = match data[0] {
-            0xB0 => NetworkKind::Main,
-            239 => NetworkKind::Test,
+            WIF_LTC_MAINNET => NetworkKind::Main,
+            WIF_LTC_TESTNET => NetworkKind::Test,
             invalid => {
                 return Err(InvalidAddressVersionError { invalid }.into());
             }
@@ -494,6 +515,7 @@ impl PrivateKey {
             compressed,
             network,
             inner: secp256k1::SecretKey::from_slice(&data[1..33])?,
+            chain_type: ChainType::BTC,
         })
     }
 }

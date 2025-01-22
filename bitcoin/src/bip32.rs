@@ -15,6 +15,7 @@ use internals::{impl_array_newtype, write_err};
 use io::Write;
 use secp256k1::{Secp256k1, XOnlyPublicKey};
 
+use crate::chain_type_compat::ChainType;
 use crate::crypto::key::{CompressedPublicKey, Keypair, PrivateKey};
 use crate::internal_macros::impl_bytes_newtype;
 use crate::network::NetworkKind;
@@ -581,7 +582,12 @@ impl Xpriv {
 
     /// Constructs ECDSA compressed private key matching internal secret key representation.
     pub fn to_priv(self) -> PrivateKey {
-        PrivateKey { compressed: true, network: self.network, inner: self.private_key }
+        PrivateKey {
+            compressed: true,
+            network: self.network,
+            inner: self.private_key,
+            chain_type: ChainType::BTC,
+        }
     }
 
     /// Constructs BIP340 keypair for Schnorr signatures and Taproot use matching the internal

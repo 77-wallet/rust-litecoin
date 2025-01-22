@@ -104,6 +104,7 @@ pub mod bip32;
 pub mod blockdata;
 pub mod consensus;
 // Private until we either make this a crate or flatten it - still to be decided.
+pub mod chain_type_compat;
 pub(crate) mod crypto;
 pub mod error;
 pub mod hash_types;
