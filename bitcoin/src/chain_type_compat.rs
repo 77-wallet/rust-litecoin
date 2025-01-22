@@ -28,6 +28,6 @@ pub const WIF_BTC_REGNET: u8 = 0;
 pub const WIF_LTC_MAINNET: u8 = 0xB0;
 pub const WIF_LTC_TESTNET: u8 = 0xEF;
 pub const WIF_LTC_REGNET: u8 = 0;
-pub const WIF_DOG_MAINNET: u8 = 0xE0;
+pub const WIF_DOG_MAINNET: u8 = 0x9E;
 pub const WIF_DOG_TESTNET: u8 = 0xEF;
 pub const WIF_DOG_REGNET: u8 = 0;

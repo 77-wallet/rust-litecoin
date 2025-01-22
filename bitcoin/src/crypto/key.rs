@@ -16,7 +16,7 @@ use internals::write_err;
 use io::{Read, Write};
 
 use crate::blockdata::script::ScriptBuf;
-use crate::chain_type_compat::{WIF_LTC_MAINNET, WIF_LTC_TESTNET};
+use crate::chain_type_compat::{WIF_DOG_MAINNET, WIF_DOG_TESTNET};
 use crate::crypto::ecdsa;
 use crate::internal_macros::impl_asref_push_bytes;
 use crate::network::NetworkKind;
@@ -456,9 +456,9 @@ impl PrivateKey {
     pub fn fmt_wif(&self, fmt: &mut dyn fmt::Write) -> fmt::Result {
         let mut ret = [0; 34];
         ret[0] = if self.network.is_mainnet() {
-                        WIF_LTC_MAINNET  
+                        WIF_DOG_MAINNET  
                     } else {      
-                        WIF_LTC_TESTNET
+                        WIF_DOG_TESTNET
                     };
 
         ret[1..33].copy_from_slice(&self.inner[..]);
@@ -492,8 +492,8 @@ impl PrivateKey {
         };
 
         let network = match data[0] {
-            WIF_LTC_MAINNET => NetworkKind::Main,
-            WIF_LTC_TESTNET => NetworkKind::Test,
+            WIF_DOG_MAINNET => NetworkKind::Main,
+            WIF_DOG_TESTNET => NetworkKind::Test,
             invalid => {
                 return Err(InvalidAddressVersionError { invalid }.into());
             }
