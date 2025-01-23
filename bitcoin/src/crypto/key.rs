@@ -402,7 +402,7 @@ pub struct PrivateKey {
     /// The network kind on which this key should be used
     pub network: NetworkKind,
     /// The actual ECDSA key
-    pub inner: secp256k1::SecretKey
+    pub inner: secp256k1::SecretKey,
 }
 
 impl PrivateKey {
@@ -416,11 +416,7 @@ impl PrivateKey {
     /// Constructs compressed ECDSA private key from the provided generic Secp256k1 private key
     /// and the specified network
     pub fn new(key: secp256k1::SecretKey, network: impl Into<NetworkKind>) -> PrivateKey {
-        PrivateKey {
-            compressed: true,
-            network: network.into(),
-            inner: key
-        }
+        PrivateKey { compressed: true, network: network.into(), inner: key }
     }
 
     /// Constructs uncompressed (legacy) ECDSA private key from the provided generic Secp256k1
@@ -429,7 +425,7 @@ impl PrivateKey {
         key: secp256k1::SecretKey,
         network: impl Into<NetworkKind>,
     ) -> PrivateKey {
-        PrivateKey { compressed: false, network: network.into(), inner: key}
+        PrivateKey { compressed: false, network: network.into(), inner: key }
     }
 
     /// Creates a public key from this private key
@@ -502,7 +498,7 @@ impl PrivateKey {
         Ok(PrivateKey {
             compressed,
             network,
-            inner: secp256k1::SecretKey::from_slice(&data[1..33])?
+            inner: secp256k1::SecretKey::from_slice(&data[1..33])?,
         })
     }
 }

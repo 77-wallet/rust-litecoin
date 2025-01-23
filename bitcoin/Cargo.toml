@@ -14,7 +14,7 @@ rust-version = "1.56.1"
 exclude = ["tests", "contrib"]
 
 [features]
-default = [ "std", "secp-recovery" ]
+default = [ "std", "secp-recovery", "enable_btc" ]
 std = ["base58/std", "bech32/std", "hashes/std", "hex/std", "internals/std", "io/std", "secp256k1/std", "units/std"]
 rand-std = ["secp256k1/rand-std", "std"]
 rand = ["secp256k1/rand"]
@@ -22,6 +22,9 @@ serde = ["actual-serde", "hashes/serde", "secp256k1/serde", "internals/serde", "
 secp-lowmemory = ["secp256k1/lowmemory"]
 secp-recovery = ["secp256k1/recovery"]
 bitcoinconsensus-std = ["bitcoinconsensus/std", "std"]
+enable_btc = []
+enable_ltc = []
+enable_dog = []
 
 [package.metadata.docs.rs]
 all-features = true
@@ -45,6 +48,7 @@ bitcoinconsensus = { version = "0.105.0+25.1", default-features = false, optiona
 
 # Do NOT use this as a feature! Use the `serde` feature instead.
 actual-serde = { package = "serde", version = "1.0.103", default-features = false, features = [ "derive", "alloc" ], optional = true }
+cfg-if = "1.0.0"
 
 [dev-dependencies]
 serde_json = "1.0.0"
