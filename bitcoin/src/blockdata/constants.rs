@@ -66,13 +66,13 @@ cfg_if! {
         pub const SCRIPT_ADDRESS_PREFIX_TEST: u8 = 0xC4; // 0xc4
     } else {
         /// Mainnet (bitcoin) pubkey address prefix.
-        pub const PUBKEY_ADDRESS_PREFIX_MAIN: u8 = 0x1E; // 0x00
+        pub const PUBKEY_ADDRESS_PREFIX_MAIN: u8 = 0x00;
         /// Mainnet (bitcoin) script address prefix.
-        pub const SCRIPT_ADDRESS_PREFIX_MAIN: u8 = 0x16; // 0x05
+        pub const SCRIPT_ADDRESS_PREFIX_MAIN: u8 = 0x05;
         /// Test (tesnet, signet, regtest) pubkey address prefix.
-        pub const PUBKEY_ADDRESS_PREFIX_TEST: u8 = 0x71; // 0x6f
+        pub const PUBKEY_ADDRESS_PREFIX_TEST: u8 = 0x6f;
         /// Test (tesnet, signet, regtest) script address prefix.
-        pub const SCRIPT_ADDRESS_PREFIX_TEST: u8 = 0xC4; // 0xc4
+        pub const SCRIPT_ADDRESS_PREFIX_TEST: u8 = 0xc4;
     }
 }
 

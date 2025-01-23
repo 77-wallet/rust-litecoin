@@ -488,8 +488,8 @@ impl PrivateKey {
         };
 
         let network = match data[0] {
-            WIF_DOG_MAINNET => NetworkKind::Main,
-            WIF_DOG_TESTNET => NetworkKind::Test,
+            WIF_MAINNET => NetworkKind::Main,
+            WIF_TESTNET => NetworkKind::Test,
             invalid => {
                 return Err(InvalidAddressVersionError { invalid }.into());
             }
