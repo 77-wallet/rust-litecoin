@@ -43,7 +43,7 @@ use crate::blockdata::constants::{
 use crate::blockdata::script::witness_program::WitnessProgram;
 use crate::blockdata::script::witness_version::WitnessVersion;
 use crate::blockdata::script::{self, Script, ScriptBuf, ScriptHash};
-use crate::chain_type_compat::{HRP_DOG_MAINNET, HRP_DOG_REGNET, HRP_DOG_TESTNET};
+use crate::chain_type_compat::{HRP_MAINNET, HRP_REGNET, HRP_TESTNET};
 use crate::consensus::Params;
 use crate::crypto::key::{
     CompressedPublicKey, PubkeyHash, PublicKey, TweakedPublicKey, UntweakedPublicKey,
@@ -212,11 +212,11 @@ impl KnownHrp {
 
     /// Creates a `KnownHrp` from a [`bech32::Hrp`].
     fn from_hrp(hrp: Hrp) -> Result<Self, UnknownHrpError> {
-        if hrp.as_str() == HRP_DOG_MAINNET {
+        if hrp.as_str() == HRP_MAINNET {
             Ok(Self::Mainnet)
-        } else if hrp.as_str() == HRP_DOG_TESTNET {
+        } else if hrp.as_str() == HRP_TESTNET {
             Ok(Self::Testnets)
-        } else if hrp.as_str() == HRP_DOG_REGNET {
+        } else if hrp.as_str() == HRP_REGNET {
             Ok(Self::Regtest)
         } else {
             Err(UnknownHrpError(hrp.to_lowercase()))

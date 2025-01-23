@@ -34,10 +34,11 @@ pub const DIFFCHANGE_TIMESPAN: u32 = 14 * 24 * 3600;
 pub const WITNESS_SCALE_FACTOR: usize = units::weight::WITNESS_SCALE_FACTOR;
 /// The maximum allowed number of signature check operations in a block.
 pub const MAX_BLOCK_SIGOPS_COST: i64 = 80_000;
-/// Mainnet (bitcoin) pubkey address prefix.
+
 
 cfg_if! {
     if #[cfg(feature = "enable_btc")] {
+        /// Mainnet (bitcoin) pubkey address prefix.
         pub const PUBKEY_ADDRESS_PREFIX_MAIN: u8 = 0x00;
         /// Mainnet (bitcoin) script address prefix.
         pub const SCRIPT_ADDRESS_PREFIX_MAIN: u8 = 0x05;
@@ -46,6 +47,7 @@ cfg_if! {
         /// Test (tesnet, signet, regtest) script address prefix.
         pub const SCRIPT_ADDRESS_PREFIX_TEST: u8 = 0xc4;
     } else if #[cfg(feature = "enable_ltc")] {
+        /// Mainnet (bitcoin) pubkey address prefix.
         pub const PUBKEY_ADDRESS_PREFIX_MAIN: u8 = 0x30; // 0x00
         /// Mainnet (bitcoin) script address prefix.
         pub const SCRIPT_ADDRESS_PREFIX_MAIN: u8 = 0x32; // 0x05
@@ -54,6 +56,7 @@ cfg_if! {
         /// Test (tesnet, signet, regtest) script address prefix.
         pub const SCRIPT_ADDRESS_PREFIX_TEST: u8 = 0x3a; // 0xc4
     } else if #[cfg(feature = "enable_dog")] {
+        /// Mainnet (bitcoin) pubkey address prefix.
         pub const PUBKEY_ADDRESS_PREFIX_MAIN: u8 = 0x1E; // 0x00
         /// Mainnet (bitcoin) script address prefix.
         pub const SCRIPT_ADDRESS_PREFIX_MAIN: u8 = 0x16; // 0x05
@@ -62,6 +65,7 @@ cfg_if! {
         /// Test (tesnet, signet, regtest) script address prefix.
         pub const SCRIPT_ADDRESS_PREFIX_TEST: u8 = 0xC4; // 0xc4
     } else {
+        /// Mainnet (bitcoin) pubkey address prefix.
         pub const PUBKEY_ADDRESS_PREFIX_MAIN: u8 = 0x1E; // 0x00
         /// Mainnet (bitcoin) script address prefix.
         pub const SCRIPT_ADDRESS_PREFIX_MAIN: u8 = 0x16; // 0x05

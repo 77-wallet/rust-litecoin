@@ -16,7 +16,7 @@ use internals::write_err;
 use io::{Read, Write};
 
 use crate::blockdata::script::ScriptBuf;
-use crate::chain_type_compat::{WIF_DOG_MAINNET, WIF_DOG_TESTNET};
+use crate::chain_type_compat::{WIF_MAINNET, WIF_TESTNET};
 use crate::crypto::ecdsa;
 use crate::internal_macros::impl_asref_push_bytes;
 use crate::network::NetworkKind;
@@ -452,9 +452,9 @@ impl PrivateKey {
     pub fn fmt_wif(&self, fmt: &mut dyn fmt::Write) -> fmt::Result {
         let mut ret = [0; 34];
         ret[0] = if self.network.is_mainnet() {
-                        WIF_DOG_MAINNET  
+                        WIF_MAINNET  
                     } else {      
-                        WIF_DOG_TESTNET
+                        WIF_TESTNET
                     };
 
         ret[1..33].copy_from_slice(&self.inner[..]);
